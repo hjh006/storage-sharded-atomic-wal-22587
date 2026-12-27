@@ -1,0 +1,14 @@
+=== CANDIDATE (/private/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/tmpi_h6d54w/trial_cand) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 14/16 (31.50/36.00) | edge: 14/20 (9.80/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 34/42 | automated_score: 51.30/60.00
+  failed_cases (8):
+    - [core] core_partition_minority_write_rejected: $.results[2]: key mismatch missing=[] extra=['replica']
+    - [core] core_lock_conflict_no_dirty_read_no_leak: $.results[5]: key mismatch missing=[] extra=['shard']
+    - [edge] edge_batch_write_partial_shard_stale_epoch_rollback: $.results[1]: key mismatch missing=[] extra=['shard']
+    - [edge] edge_batch_write_partial_shard_quorum_loss_rollback: $.results[1]: key mismatch missing=[] extra=['shard']
+    - [edge] edge_quorum_loss_2_of_3_blocks_all_ops: $.results[7]: key mismatch missing=[] extra=['replica']
+    - [edge] edge_multi_epoch_failover_chain_and_invalid_epoch: $.results[1]: key mismatch missing=[] extra=['replica']
+    - [edge] edge_tx_lifecycle_and_duplicate_tx_errors: $.results[12]: key mismatch missing=[] extra=['replica']
+    - [edge] edge_validation_bool_and_malformed_args: $.results[5]: key mismatch missing=['tx_id'] extra=[]
+  blockers (2): B2: Core cases incomplete (14/16); B3: Edge cases incomplete (14/20)

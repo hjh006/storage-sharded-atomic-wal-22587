@@ -1,0 +1,25 @@
+version = "1.0"
+
+[metadata]
+id = "storage-sharded-atomic-wal-22587"
+order_id = "22587"
+title = "Sharded Replicated KV Storage Engine: Atomic Cross-Shard 2PC, WAL Crash Recovery, Epoch Fencing & Quorum Read-Repair"
+title_zh = "本地分片 KV 可恢复原子批写与多副本容灾恢复功能实现"
+difficulty = "expert"
+category = "distributed-storage"
+task_type = "feature-implementation"
+author = "PhoenAIx Studio"
+language = "python"
+python_requires = ">=3.9"
+dependencies = "stdlib-only"
+license = "MIT"
+
+[verifier]
+entrypoint = "verify.py"
+harbor_test_script = "tests/test.sh"
+harbor_solve_script = "solution/solve.sh"
+timeout_sec = 120
+
+[environment]
+dockerfile = "environment/Dockerfile"
+workdir = "/workspace"

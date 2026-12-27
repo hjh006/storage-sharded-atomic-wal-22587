@@ -1,0 +1,14 @@
+{
+  "name": "drop_tombstone_entry_on_delete_causing_zombie_resurrection",
+  "description": "Subtle single-hunk distributed storage fault: deletes pop the key from replica store instead of persisting a versioned tombstone entry (while keeping key_versions monotonic). All baseline single-replica tests and legacy cases still pass 100%, but lagging replicas resurrect deleted keys on quorum read-repair.",
+  "target_file": "engine.py",
+  "expected_min_failed_cases": 2,
+  "expected_caught_cases": [
+    "core_tombstone_anti_resurrection_read_repair",
+    "edge_tombstone_delete_then_reinsert_then_delete_repair"
+  ],
+  "hunk": {
+    "target": "        versions = rep.store.setdefault(key, {})\n        ver_key = (entry.epoch, entry.version)\n        if ver_key in versions:\n            return False\n        versions[ver_key] = VersionEntry(\n            epoch=entry.epoch,\n            version=entry.version,\n            commit_seq=entry.commit_seq,\n            value=copy.deepcopy(entry.value),\n            tombstone=entry.tombstone,\n        )\n        return True",
+    "replacement": "        if entry.tombstone:\n            rep.store.pop(key, None)\n            return True\n        versions = rep.store.setdefault(key, {})\n        ver_key = (entry.epoch, entry.version)\n        if ver_key in versions:\n            return False\n        versions[ver_key] = VersionEntry(\n            epoch=entry.epoch,\n            version=entry.version,\n            commit_seq=entry.commit_seq,\n            value=copy.deepcopy(entry.value),\n            tombstone=False,\n        )\n        return True"
+  }
+}

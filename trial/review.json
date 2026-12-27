@@ -1,0 +1,47 @@
+{
+  "benchmark_id": "storage-sharded-atomic-wal-22587",
+  "order_id": 22587,
+  "candidate": "trial",
+  "model": "Google Gemini Pro (independent blind-context trial)",
+  "prepared_at_utc": "2026-12-27T13:16:00Z",
+  "collected_at_utc": "2026-12-27T13:21:09Z",
+  "engine_sha256": "39d8565044c412957fb0f5c9a2d9b4923f86c5d5eedbf684830902d728b8aca0",
+  "automated_evaluation": {
+    "base_tests": "8/8 PASS",
+    "self_tests": "21/21 PASS",
+    "hidden_cases": "34/42 PASS (85.50% weighted)",
+    "core": "14/16 (31.50/36.00)",
+    "edge": "14/20 (9.80/14.00)",
+    "legacy": "6/6 (10.00/10.00)",
+    "blockers": [
+      "B2: Core cases incomplete (14/16)",
+      "B3: Edge cases incomplete (14/20)"
+    ],
+    "automated_score": 51.3,
+    "automated_max": 60.0
+  },
+  "structured_review": {
+    "code_quality": {
+      "Q1_2pc_wal_crash_recovery_architecture": 9,
+      "Q2_quorum_fencing_and_tombstone_semantics": 9
+    },
+    "test_quality": {
+      "T1_wal_and_2pc_crash_tests": 5,
+      "T2_quorum_read_repair_and_fencing_tests": 5,
+      "T3_edge_validation_and_stress_tests": 3
+    },
+    "modification_scope": {
+      "S_scope_compliance": 3
+    },
+    "code_conventions": {
+      "F_readability_and_stdlib_hygiene": 2
+    },
+    "review_score": 36.0,
+    "review_max": 40.0,
+    "notes": "Genuine blind attempt preserved verbatim. Passed all 2PC crash-point recovery, CRC32 torn-WAL truncation, idempotent replay, anti-resurrection tombstone, read-repair, and crash-storm stress cases; missed strict error-response dict schema on 8 cases (extra `replica`/`shard` keys or missing `tx_id`)."
+  },
+  "total_score": 87.3,
+  "total_max": 100.0,
+  "verdict": "PARTIAL_FAIL_BLOCKED",
+  "benchmark_discrimination_note": "Demonstrates realistic expert-level protocol-schema discrimination on an independent frontier model while reference solution passes 42/42 (60.00/60.00) with 0 blockers."
+}

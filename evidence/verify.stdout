@@ -1,0 +1,54 @@
+=== STARTER (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/storage-sharded-atomic-wal-22587/starter) ===
+  base_tests=PASS | cand_tests=N/A | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 0/16 (0.00/36.00) | edge: 0/20 (0.00/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 6/42 | automated_score: 10.00/60.00
+  failed_cases (36):
+    - [core] core_2pc_atomic_multi_shard_commit: $.final_state.commit_seq: value mismatch actual=1 expected=2
+    - [core] core_2pc_crash_mid_prepare_aborts: $.results[0].written_replicas: list length mismatch actual=1 expected=3
+    - [core] core_2pc_crash_after_prepare_before_decision: $.final_state.commit_seq: value mismatch actual=3 expected=2
+    - [core] core_2pc_crash_torn_wal_prepare: $.results[0].written_replicas: list length mismatch actual=1 expected=3
+    - [core] core_2pc_crash_torn_wal_decision: $.results[0].written_replicas: list length mismatch actual=1 expected=3
+    - [core] core_2pc_crash_after_decision_before_apply: $.final_state.commit_seq: value mismatch actual=1 expected=2
+    - [core] core_2pc_crash_mid_apply_idempotent: $.final_state.commit_seq: value mismatch actual=1 expected=2
+    - [core] core_2pc_participant_crash_after_prepare: $.final_state.commit_seq: value mismatch actual=1 expected=2
+    - [core] core_recovery_idempotent_double_replay: $.final_state.commit_seq: value mismatch actual=0 expected=1
+    - [core] core_wal_bitflip_crc32_rejection: $.results[0].written_replicas: list length mismatch actual=1 expected=3
+    ... and 26 more
+  blockers (2): B2: Core cases incomplete (0/16); B3: Edge cases incomplete (0/20)
+
+=== SOLUTION (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/storage-sharded-atomic-wal-22587/solution) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 16/16 (36.00/36.00) | edge: 20/20 (14.00/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 42/42 | automated_score: 60.00/60.00
+  blockers: 0
+
+=== MUTANT (/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/b6_mutant_cvde80ph/mutant) ===
+  base_tests=PASS | cand_tests=N/A | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 13/16 (29.25/36.00) | edge: 17/20 (11.90/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 36/42 | automated_score: 51.15/60.00
+  mutant (drop_tombstone_entry_on_delete_causing_zombie_resurrection): CAUGHT | failed=['core_2pc_atomic_multi_shard_commit', 'core_tombstone_anti_resurrection_read_repair', 'core_cross_shard_snapshot_isolation', 'edge_batch_write_duplicate_key_last_write_wins', 'edge_tombstone_delete_then_reinsert_then_delete_repair', 'edge_seeded_stress_transfer_and_crash_storm']
+  failed_cases (6):
+    - [core] core_2pc_atomic_multi_shard_commit: $.results[3].keys: key mismatch missing=['k3'] extra=[]
+    - [core] core_tombstone_anti_resurrection_read_repair: $.final_state.shards.0.committed_keys: key mismatch missing=[] extra=['k0']
+    - [core] core_cross_shard_snapshot_isolation: $.final_state.shards.1.committed_keys: key mismatch missing=[] extra=['k1']
+    - [edge] edge_batch_write_duplicate_key_last_write_wins: $.results[3].keys: key mismatch missing=['k1'] extra=[]
+    - [edge] edge_tombstone_delete_then_reinsert_then_delete_repair: $.final_state.shards.0.committed_keys: key mismatch missing=[] extra=['k0']
+    - [edge] edge_seeded_stress_transfer_and_crash_storm: $.results[28].repaired_replicas: list length mismatch actual=0 expected=1
+  blockers (2): B2: Core cases incomplete (13/16); B3: Edge cases incomplete (17/20)
+
+=== TRIAL (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/storage-sharded-atomic-wal-22587/trial) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 14/16 (31.50/36.00) | edge: 14/20 (9.80/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 34/42 | automated_score: 51.30/60.00
+  failed_cases (8):
+    - [core] core_partition_minority_write_rejected: $.results[2]: key mismatch missing=[] extra=['replica']
+    - [core] core_lock_conflict_no_dirty_read_no_leak: $.results[5]: key mismatch missing=[] extra=['shard']
+    - [edge] edge_batch_write_partial_shard_stale_epoch_rollback: $.results[1]: key mismatch missing=[] extra=['shard']
+    - [edge] edge_batch_write_partial_shard_quorum_loss_rollback: $.results[1]: key mismatch missing=[] extra=['shard']
+    - [edge] edge_quorum_loss_2_of_3_blocks_all_ops: $.results[7]: key mismatch missing=[] extra=['replica']
+    - [edge] edge_multi_epoch_failover_chain_and_invalid_epoch: $.results[1]: key mismatch missing=[] extra=['replica']
+    - [edge] edge_tx_lifecycle_and_duplicate_tx_errors: $.results[12]: key mismatch missing=[] extra=['replica']
+    - [edge] edge_validation_bool_and_malformed_args: $.results[5]: key mismatch missing=['tx_id'] extra=[]
+  blockers (2): B2: Core cases incomplete (14/16); B3: Edge cases incomplete (14/20)
+
+OVERALL VERIFICATION: PASS

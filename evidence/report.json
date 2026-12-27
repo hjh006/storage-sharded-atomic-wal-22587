@@ -1,0 +1,1565 @@
+{
+  "ok": true,
+  "meta_errors": [],
+  "reports": {
+    "starter": {
+      "label": "starter",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/storage-sharded-atomic-wal-22587/starter",
+      "blockers": [
+        "B2: Core cases incomplete (0/16)",
+        "B3: Edge cases incomplete (0/20)"
+      ],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_cli_sample_workload (test_base.TestStorageBase) ... ok\ntest_delete_missing_key (test_base.TestStorageBase) ... ok\ntest_delete_removes_live_visibility_and_reinsert_continues_version (test_base.TestStorageBase) ... ok\ntest_deterministic_shard_routing (test_base.TestStorageBase) ... ok\ntest_input_immutability_and_determinism (test_base.TestStorageBase) ... ok\ntest_invalid_arguments_rejected (test_base.TestStorageBase) ... ok\ntest_overwrite_increments_version_and_commit_seq (test_base.TestStorageBase) ... ok\ntest_single_shard_put_and_get (test_base.TestStorageBase) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.024s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": false,
+        "ok": true,
+        "returncode": 0,
+        "output": ""
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 10.0,
+      "max_automated_score": 60.0,
+      "cases_passed": 6,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 0,
+          "total": 16,
+          "score": 0.0,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 0,
+          "total": 20,
+          "score": 0.0,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_2pc_atomic_multi_shard_commit",
+          "group": "core",
+          "feature_area": "2pc_atomic",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=1 expected=2"
+        },
+        {
+          "case_id": "core_2pc_crash_mid_prepare_aborts",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "core_2pc_crash_after_prepare_before_decision",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=3 expected=2"
+        },
+        {
+          "case_id": "core_2pc_crash_torn_wal_prepare",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "core_2pc_crash_torn_wal_decision",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "core_2pc_crash_after_decision_before_apply",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=1 expected=2"
+        },
+        {
+          "case_id": "core_2pc_crash_mid_apply_idempotent",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=1 expected=2"
+        },
+        {
+          "case_id": "core_2pc_participant_crash_after_prepare",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=1 expected=2"
+        },
+        {
+          "case_id": "core_recovery_idempotent_double_replay",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=0 expected=1"
+        },
+        {
+          "case_id": "core_wal_bitflip_crc32_rejection",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "core_quorum_write_and_read_repair",
+          "group": "core",
+          "feature_area": "quorum_read_repair",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "core_tombstone_anti_resurrection_read_repair",
+          "group": "core",
+          "feature_area": "quorum_read_repair",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "core_partition_minority_write_rejected",
+          "group": "core",
+          "feature_area": "epoch_fencing",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=4 expected=2"
+        },
+        {
+          "case_id": "core_epoch_fencing_healed_stale_leader",
+          "group": "core",
+          "feature_area": "epoch_fencing",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=4 expected=2"
+        },
+        {
+          "case_id": "core_lock_conflict_no_dirty_read_no_leak",
+          "group": "core",
+          "feature_area": "snapshot_locks",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.shards.0.committed_keys.k0.commit_seq: value mismatch actual=4 expected=3"
+        },
+        {
+          "case_id": "core_cross_shard_snapshot_isolation",
+          "group": "core",
+          "feature_area": "snapshot_locks",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=4 expected=5"
+        },
+        {
+          "case_id": "edge_batch_write_duplicate_key_last_write_wins",
+          "group": "edge",
+          "feature_area": "2pc_atomic",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=1 expected=2"
+        },
+        {
+          "case_id": "edge_batch_write_single_shard_mid_prepare_and_mid_apply",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=0 expected=1"
+        },
+        {
+          "case_id": "edge_batch_write_partial_shard_stale_epoch_rollback",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.shards.1.epoch: value mismatch actual=1 expected=2"
+        },
+        {
+          "case_id": "edge_batch_write_partial_shard_quorum_loss_rollback",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[0]: key mismatch missing=['crashed_nodes'] extra=['error']"
+        },
+        {
+          "case_id": "edge_prepare_tx_participant_crash_keeps_active_lock",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.shards.0.committed_keys.k0.value: value mismatch actual='blocked' expected='val0'"
+        },
+        {
+          "case_id": "edge_prepare_tx_coord_crash_presumed_abort",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[0]: key mismatch missing=['locked_keys', 'shards', 'tx_id'] extra=['error']"
+        },
+        {
+          "case_id": "edge_commit_tx_crash_points_and_recovery",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=0 expected=2"
+        },
+        {
+          "case_id": "edge_abort_tx_partitioned_replica_delayed_unlock",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[0]: key mismatch missing=['locked_keys', 'shards', 'tx_id'] extra=['error']"
+        },
+        {
+          "case_id": "edge_delayed_rollforward_across_partition_and_crash",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=0 expected=1"
+        },
+        {
+          "case_id": "edge_quorum_loss_2_of_3_blocks_all_ops",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=4 expected=2"
+        },
+        {
+          "case_id": "edge_rf5_quorum_of_3_survives_2_failures",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=3 expected=2"
+        },
+        {
+          "case_id": "edge_read_repair_disabled_flag",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "edge_tombstone_delete_then_reinsert_then_delete_repair",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "edge_multi_epoch_failover_chain_and_invalid_epoch",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=3 expected=1"
+        },
+        {
+          "case_id": "edge_election_syncs_lagging_quorum_member",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.shards.0.committed_keys.k0.epoch: value mismatch actual=1 expected=2"
+        },
+        {
+          "case_id": "edge_tx_lifecycle_and_duplicate_tx_errors",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=3 expected=1"
+        },
+        {
+          "case_id": "edge_validation_bool_and_malformed_args",
+          "group": "edge",
+          "feature_area": "validation",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=2 expected=0"
+        },
+        {
+          "case_id": "edge_partition_groups_explicit_multi_way_split",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[0].written_replicas: list length mismatch actual=1 expected=3"
+        },
+        {
+          "case_id": "edge_snapshot_seq_zero_and_future_seq",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=2 expected=3"
+        },
+        {
+          "case_id": "edge_seeded_stress_transfer_and_crash_storm",
+          "group": "edge",
+          "feature_area": "stress",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.commit_seq: value mismatch actual=4 expected=13"
+        },
+        {
+          "case_id": "legacy_single_shard_put_get_overwrite",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_multi_shard_crc32_routing",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_delete_and_reinsert_versions",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_delete_nonexistent_and_null_values",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_inspect_replica_and_final_state",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_invalid_args_and_unknown_op",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    },
+    "solution": {
+      "label": "solution",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/storage-sharded-atomic-wal-22587/solution",
+      "blockers": [],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_cli_sample_workload (test_base.TestStorageBase) ... ok\ntest_delete_missing_key (test_base.TestStorageBase) ... ok\ntest_delete_removes_live_visibility_and_reinsert_continues_version (test_base.TestStorageBase) ... ok\ntest_deterministic_shard_routing (test_base.TestStorageBase) ... ok\ntest_input_immutability_and_determinism (test_base.TestStorageBase) ... ok\ntest_invalid_arguments_rejected (test_base.TestStorageBase) ... ok\ntest_overwrite_increments_version_and_commit_seq (test_base.TestStorageBase) ... ok\ntest_single_shard_put_and_get (test_base.TestStorageBase) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.029s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_01_cross_shard_batch_write_atomic_commit (test.TestShardedAtomicWAL) ... ok\ntest_02_crash_mid_prepare_aborts_atomically_and_releases_locks (test.TestShardedAtomicWAL) ... ok\ntest_03_crash_after_prepare_before_decision_presumed_abort (test.TestShardedAtomicWAL) ... ok\ntest_04_crash_torn_wal_decision_discards_corrupt_commit_and_aborts (test.TestShardedAtomicWAL) ... ok\ntest_05_crash_after_decision_before_apply_rolls_forward_idempotently (test.TestShardedAtomicWAL) ... ok\ntest_06_crash_mid_apply_does_not_double_increment_versions (test.TestShardedAtomicWAL) ... ok\ntest_07_torn_wal_prepare_and_bitflip_crc32_detection (test.TestShardedAtomicWAL) ... ok\ntest_08_participant_crash_after_prepare_recovers_committed_state (test.TestShardedAtomicWAL) ... ok\ntest_09_quorum_write_and_read_repair_on_lagging_replica (test.TestShardedAtomicWAL) ... ok\ntest_10_tombstone_prevents_zombie_resurrection_on_read_repair (test.TestShardedAtomicWAL) ... ok\ntest_11_partition_split_brain_rejected_and_epoch_fenced_after_heal (test.TestShardedAtomicWAL) ... ok\ntest_12_concurrent_prepared_tx_lock_conflict_and_no_dirty_reads (test.TestShardedAtomicWAL) ... ok\ntest_13_cross_shard_snapshot_isolation_across_batch_and_delete (test.TestShardedAtomicWAL) ... ok\ntest_14_abort_tx_and_double_commit_or_abort_errors (test.TestShardedAtomicWAL) ... ok\ntest_15_cross_shard_batch_partial_shard_epoch_stale_aborts_all (test.TestShardedAtomicWAL) ... ok\ntest_16_quorum_loss_rejects_reads_writes_and_elections (test.TestShardedAtomicWAL) ... ok\ntest_17_delayed_recovery_across_partition_and_coord_crash (test.TestShardedAtomicWAL) ... ok\ntest_18_seeded_randomized_atomicity_and_conservation_invariant (test.TestShardedAtomicWAL)\nSeeded stress test verifying sum conservation across random transfers & crashes. ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.013s\n\nOK"
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 60.0,
+      "max_automated_score": 60.0,
+      "cases_passed": 42,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 16,
+          "total": 16,
+          "score": 36.0,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 20,
+          "total": 20,
+          "score": 14.0,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_2pc_atomic_multi_shard_commit",
+          "group": "core",
+          "feature_area": "2pc_atomic",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_mid_prepare_aborts",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_after_prepare_before_decision",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_torn_wal_prepare",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_torn_wal_decision",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_after_decision_before_apply",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_mid_apply_idempotent",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_participant_crash_after_prepare",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_recovery_idempotent_double_replay",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_wal_bitflip_crc32_rejection",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_quorum_write_and_read_repair",
+          "group": "core",
+          "feature_area": "quorum_read_repair",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_tombstone_anti_resurrection_read_repair",
+          "group": "core",
+          "feature_area": "quorum_read_repair",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_partition_minority_write_rejected",
+          "group": "core",
+          "feature_area": "epoch_fencing",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_epoch_fencing_healed_stale_leader",
+          "group": "core",
+          "feature_area": "epoch_fencing",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_lock_conflict_no_dirty_read_no_leak",
+          "group": "core",
+          "feature_area": "snapshot_locks",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_cross_shard_snapshot_isolation",
+          "group": "core",
+          "feature_area": "snapshot_locks",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_duplicate_key_last_write_wins",
+          "group": "edge",
+          "feature_area": "2pc_atomic",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_single_shard_mid_prepare_and_mid_apply",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_partial_shard_stale_epoch_rollback",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_partial_shard_quorum_loss_rollback",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_prepare_tx_participant_crash_keeps_active_lock",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_prepare_tx_coord_crash_presumed_abort",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_commit_tx_crash_points_and_recovery",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_abort_tx_partitioned_replica_delayed_unlock",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_delayed_rollforward_across_partition_and_crash",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_quorum_loss_2_of_3_blocks_all_ops",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_rf5_quorum_of_3_survives_2_failures",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_read_repair_disabled_flag",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tombstone_delete_then_reinsert_then_delete_repair",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_multi_epoch_failover_chain_and_invalid_epoch",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_election_syncs_lagging_quorum_member",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tx_lifecycle_and_duplicate_tx_errors",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_validation_bool_and_malformed_args",
+          "group": "edge",
+          "feature_area": "validation",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_partition_groups_explicit_multi_way_split",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_snapshot_seq_zero_and_future_seq",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_seeded_stress_transfer_and_crash_storm",
+          "group": "edge",
+          "feature_area": "stress",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_single_shard_put_get_overwrite",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_multi_shard_crc32_routing",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_delete_and_reinsert_versions",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_delete_nonexistent_and_null_values",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_inspect_replica_and_final_state",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_invalid_args_and_unknown_op",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    },
+    "mutant": {
+      "label": "mutant",
+      "candidate_dir": "/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/b6_mutant_0o2aup9e/mutant",
+      "blockers": [
+        "B2: Core cases incomplete (13/16)",
+        "B3: Edge cases incomplete (17/20)"
+      ],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_cli_sample_workload (test_base.TestStorageBase) ... ok\ntest_delete_missing_key (test_base.TestStorageBase) ... ok\ntest_delete_removes_live_visibility_and_reinsert_continues_version (test_base.TestStorageBase) ... ok\ntest_deterministic_shard_routing (test_base.TestStorageBase) ... ok\ntest_input_immutability_and_determinism (test_base.TestStorageBase) ... ok\ntest_invalid_arguments_rejected (test_base.TestStorageBase) ... ok\ntest_overwrite_increments_version_and_commit_seq (test_base.TestStorageBase) ... ok\ntest_single_shard_put_and_get (test_base.TestStorageBase) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.031s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": false,
+        "ok": true,
+        "returncode": 0,
+        "output": ""
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 51.15,
+      "max_automated_score": 60.0,
+      "cases_passed": 36,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 13,
+          "total": 16,
+          "score": 29.25,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 17,
+          "total": 20,
+          "score": 11.9,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_2pc_atomic_multi_shard_commit",
+          "group": "core",
+          "feature_area": "2pc_atomic",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[3].keys: key mismatch missing=['k3'] extra=[]"
+        },
+        {
+          "case_id": "core_2pc_crash_mid_prepare_aborts",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_after_prepare_before_decision",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_torn_wal_prepare",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_torn_wal_decision",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_after_decision_before_apply",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_mid_apply_idempotent",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_participant_crash_after_prepare",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_recovery_idempotent_double_replay",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_wal_bitflip_crc32_rejection",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_quorum_write_and_read_repair",
+          "group": "core",
+          "feature_area": "quorum_read_repair",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_tombstone_anti_resurrection_read_repair",
+          "group": "core",
+          "feature_area": "quorum_read_repair",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.shards.0.committed_keys: key mismatch missing=[] extra=['k0']"
+        },
+        {
+          "case_id": "core_partition_minority_write_rejected",
+          "group": "core",
+          "feature_area": "epoch_fencing",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_epoch_fencing_healed_stale_leader",
+          "group": "core",
+          "feature_area": "epoch_fencing",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_lock_conflict_no_dirty_read_no_leak",
+          "group": "core",
+          "feature_area": "snapshot_locks",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_cross_shard_snapshot_isolation",
+          "group": "core",
+          "feature_area": "snapshot_locks",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.final_state.shards.1.committed_keys: key mismatch missing=[] extra=['k1']"
+        },
+        {
+          "case_id": "edge_batch_write_duplicate_key_last_write_wins",
+          "group": "edge",
+          "feature_area": "2pc_atomic",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[3].keys: key mismatch missing=['k1'] extra=[]"
+        },
+        {
+          "case_id": "edge_batch_write_single_shard_mid_prepare_and_mid_apply",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_partial_shard_stale_epoch_rollback",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_partial_shard_quorum_loss_rollback",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_prepare_tx_participant_crash_keeps_active_lock",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_prepare_tx_coord_crash_presumed_abort",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_commit_tx_crash_points_and_recovery",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_abort_tx_partitioned_replica_delayed_unlock",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_delayed_rollforward_across_partition_and_crash",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_quorum_loss_2_of_3_blocks_all_ops",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_rf5_quorum_of_3_survives_2_failures",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_read_repair_disabled_flag",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tombstone_delete_then_reinsert_then_delete_repair",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.final_state.shards.0.committed_keys: key mismatch missing=[] extra=['k0']"
+        },
+        {
+          "case_id": "edge_multi_epoch_failover_chain_and_invalid_epoch",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_election_syncs_lagging_quorum_member",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tx_lifecycle_and_duplicate_tx_errors",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_validation_bool_and_malformed_args",
+          "group": "edge",
+          "feature_area": "validation",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_partition_groups_explicit_multi_way_split",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_snapshot_seq_zero_and_future_seq",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_seeded_stress_transfer_and_crash_storm",
+          "group": "edge",
+          "feature_area": "stress",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[28].repaired_replicas: list length mismatch actual=0 expected=1"
+        },
+        {
+          "case_id": "legacy_single_shard_put_get_overwrite",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_multi_shard_crc32_routing",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_delete_and_reinsert_versions",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_delete_nonexistent_and_null_values",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_inspect_replica_and_final_state",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_invalid_args_and_unknown_op",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ],
+      "mutation_name": "drop_tombstone_entry_on_delete_causing_zombie_resurrection",
+      "mutation_caught": true,
+      "failed_case_ids": [
+        "core_2pc_atomic_multi_shard_commit",
+        "core_tombstone_anti_resurrection_read_repair",
+        "core_cross_shard_snapshot_isolation",
+        "edge_batch_write_duplicate_key_last_write_wins",
+        "edge_tombstone_delete_then_reinsert_then_delete_repair",
+        "edge_seeded_stress_transfer_and_crash_storm"
+      ]
+    },
+    "trial": {
+      "label": "trial",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/storage-sharded-atomic-wal-22587/trial",
+      "blockers": [
+        "B2: Core cases incomplete (14/16)",
+        "B3: Edge cases incomplete (14/20)"
+      ],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_cli_sample_workload (test_base.TestStorageBase) ... ok\ntest_delete_missing_key (test_base.TestStorageBase) ... ok\ntest_delete_removes_live_visibility_and_reinsert_continues_version (test_base.TestStorageBase) ... ok\ntest_deterministic_shard_routing (test_base.TestStorageBase) ... ok\ntest_input_immutability_and_determinism (test_base.TestStorageBase) ... ok\ntest_invalid_arguments_rejected (test_base.TestStorageBase) ... ok\ntest_overwrite_increments_version_and_commit_seq (test_base.TestStorageBase) ... ok\ntest_single_shard_put_and_get (test_base.TestStorageBase) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.032s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_leader_election_stale_leader_fenced_and_persisted (test.TestPartitionsAndEpochFencing) ... ok\ntest_partition_groups_canonical_and_unlisted_join_group_zero (test.TestPartitionsAndEpochFencing) ... ok\ntest_repair_does_not_bump_promised_epoch (test.TestPartitionsAndEpochFencing) ... ok\ntest_quorum_unavailable_and_via_replica_coord_reachability (test.TestQuorumReplicationAndTombstones) ... ok\ntest_snapshot_isolation_and_batch_get_no_partial_reads (test.TestQuorumReplicationAndTombstones) ... ok\ntest_tombstone_anti_resurrection_and_read_repair (test.TestQuorumReplicationAndTombstones) ... ok\ntest_snapshot_read_repairs_full_union_and_returns_snapshot (test.TestSnapshotAndReadRepairInteraction) ... ok\ntest_partitioned_uncompleted_commit_rolls_forward_after_heal (test.TestSteppedTwoPhaseCommitAndLocks) ... ok\ntest_stepped_commit_crash_points_and_deferred_tx_complete (test.TestSteppedTwoPhaseCommitAndLocks) ... ok\ntest_stepped_prepare_conflict_replica_recovery_commit_abort (test.TestSteppedTwoPhaseCommitAndLocks) ... ok\ntest_all_seven_crash_points_multi_shard (test.TestTwoPhaseCommitAndCrashPoints) ... ok\ntest_batch_write_dedup_last_write_wins_and_phase1_abort_rollback (test.TestTwoPhaseCommitAndCrashPoints) ... ok\ntest_single_shard_mid_prepare_and_mid_apply (test.TestTwoPhaseCommitAndCrashPoints) ... ok\ntest_all_crashed_final_state_and_deterministic_cli (test.TestValidationAndEdgeCases) ... ok\ntest_randomized_property_checks (test.TestValidationAndEdgeCases) ... ok\ntest_strict_validation_and_boolean_rejection (test.TestValidationAndEdgeCases) ... ok\ntest_bad_magic_crc_invalid_utf8_invalid_json_and_non_dict (test.TestWALFraming) ... ok\ntest_corrupt_wal_op_truncate_and_flip_byte (test.TestWALFraming) ... ok\ntest_read_repair_after_missed_write_and_double_delete (test.TestWALFraming) ... ok\ntest_truncate_tail_mid_payload_and_mid_header (test.TestWALFraming) ... ok\ntest_valid_roundtrip_and_idempotent_recovery (test.TestWALFraming) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.079s\n\nOK"
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 51.3,
+      "max_automated_score": 60.0,
+      "cases_passed": 34,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 14,
+          "total": 16,
+          "score": 31.5,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 14,
+          "total": 20,
+          "score": 9.8,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_2pc_atomic_multi_shard_commit",
+          "group": "core",
+          "feature_area": "2pc_atomic",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_mid_prepare_aborts",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_after_prepare_before_decision",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_torn_wal_prepare",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_torn_wal_decision",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_after_decision_before_apply",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_crash_mid_apply_idempotent",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_2pc_participant_crash_after_prepare",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_recovery_idempotent_double_replay",
+          "group": "core",
+          "feature_area": "crash_recovery",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_wal_bitflip_crc32_rejection",
+          "group": "core",
+          "feature_area": "wal_checksum",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_quorum_write_and_read_repair",
+          "group": "core",
+          "feature_area": "quorum_read_repair",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_tombstone_anti_resurrection_read_repair",
+          "group": "core",
+          "feature_area": "quorum_read_repair",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_partition_minority_write_rejected",
+          "group": "core",
+          "feature_area": "epoch_fencing",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[2]: key mismatch missing=[] extra=['replica']"
+        },
+        {
+          "case_id": "core_epoch_fencing_healed_stale_leader",
+          "group": "core",
+          "feature_area": "epoch_fencing",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_lock_conflict_no_dirty_read_no_leak",
+          "group": "core",
+          "feature_area": "snapshot_locks",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "$.results[5]: key mismatch missing=[] extra=['shard']"
+        },
+        {
+          "case_id": "core_cross_shard_snapshot_isolation",
+          "group": "core",
+          "feature_area": "snapshot_locks",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_duplicate_key_last_write_wins",
+          "group": "edge",
+          "feature_area": "2pc_atomic",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_single_shard_mid_prepare_and_mid_apply",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_batch_write_partial_shard_stale_epoch_rollback",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[1]: key mismatch missing=[] extra=['shard']"
+        },
+        {
+          "case_id": "edge_batch_write_partial_shard_quorum_loss_rollback",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[1]: key mismatch missing=[] extra=['shard']"
+        },
+        {
+          "case_id": "edge_prepare_tx_participant_crash_keeps_active_lock",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_prepare_tx_coord_crash_presumed_abort",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_commit_tx_crash_points_and_recovery",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_abort_tx_partitioned_replica_delayed_unlock",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_delayed_rollforward_across_partition_and_crash",
+          "group": "edge",
+          "feature_area": "crash_recovery",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_quorum_loss_2_of_3_blocks_all_ops",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[7]: key mismatch missing=[] extra=['replica']"
+        },
+        {
+          "case_id": "edge_rf5_quorum_of_3_survives_2_failures",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_read_repair_disabled_flag",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tombstone_delete_then_reinsert_then_delete_repair",
+          "group": "edge",
+          "feature_area": "quorum_read_repair",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_multi_epoch_failover_chain_and_invalid_epoch",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[1]: key mismatch missing=[] extra=['replica']"
+        },
+        {
+          "case_id": "edge_election_syncs_lagging_quorum_member",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tx_lifecycle_and_duplicate_tx_errors",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[12]: key mismatch missing=[] extra=['replica']"
+        },
+        {
+          "case_id": "edge_validation_bool_and_malformed_args",
+          "group": "edge",
+          "feature_area": "validation",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "$.results[5]: key mismatch missing=['tx_id'] extra=[]"
+        },
+        {
+          "case_id": "edge_partition_groups_explicit_multi_way_split",
+          "group": "edge",
+          "feature_area": "epoch_fencing",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_snapshot_seq_zero_and_future_seq",
+          "group": "edge",
+          "feature_area": "snapshot_locks",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_seeded_stress_transfer_and_crash_storm",
+          "group": "edge",
+          "feature_area": "stress",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_single_shard_put_get_overwrite",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_multi_shard_crc32_routing",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_delete_and_reinsert_versions",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_delete_nonexistent_and_null_values",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_inspect_replica_and_final_state",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_invalid_args_and_unknown_op",
+          "group": "legacy",
+          "feature_area": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    }
+  }
+}

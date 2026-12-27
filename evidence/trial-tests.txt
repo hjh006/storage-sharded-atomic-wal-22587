@@ -1,0 +1,26 @@
+test_leader_election_stale_leader_fenced_and_persisted (test.TestPartitionsAndEpochFencing) ... ok
+test_partition_groups_canonical_and_unlisted_join_group_zero (test.TestPartitionsAndEpochFencing) ... ok
+test_repair_does_not_bump_promised_epoch (test.TestPartitionsAndEpochFencing) ... ok
+test_quorum_unavailable_and_via_replica_coord_reachability (test.TestQuorumReplicationAndTombstones) ... ok
+test_snapshot_isolation_and_batch_get_no_partial_reads (test.TestQuorumReplicationAndTombstones) ... ok
+test_tombstone_anti_resurrection_and_read_repair (test.TestQuorumReplicationAndTombstones) ... ok
+test_snapshot_read_repairs_full_union_and_returns_snapshot (test.TestSnapshotAndReadRepairInteraction) ... ok
+test_partitioned_uncompleted_commit_rolls_forward_after_heal (test.TestSteppedTwoPhaseCommitAndLocks) ... ok
+test_stepped_commit_crash_points_and_deferred_tx_complete (test.TestSteppedTwoPhaseCommitAndLocks) ... ok
+test_stepped_prepare_conflict_replica_recovery_commit_abort (test.TestSteppedTwoPhaseCommitAndLocks) ... ok
+test_all_seven_crash_points_multi_shard (test.TestTwoPhaseCommitAndCrashPoints) ... ok
+test_batch_write_dedup_last_write_wins_and_phase1_abort_rollback (test.TestTwoPhaseCommitAndCrashPoints) ... ok
+test_single_shard_mid_prepare_and_mid_apply (test.TestTwoPhaseCommitAndCrashPoints) ... ok
+test_all_crashed_final_state_and_deterministic_cli (test.TestValidationAndEdgeCases) ... ok
+test_randomized_property_checks (test.TestValidationAndEdgeCases) ... ok
+test_strict_validation_and_boolean_rejection (test.TestValidationAndEdgeCases) ... ok
+test_bad_magic_crc_invalid_utf8_invalid_json_and_non_dict (test.TestWALFraming) ... ok
+test_corrupt_wal_op_truncate_and_flip_byte (test.TestWALFraming) ... ok
+test_read_repair_after_missed_write_and_double_delete (test.TestWALFraming) ... ok
+test_truncate_tail_mid_payload_and_mid_header (test.TestWALFraming) ... ok
+test_valid_roundtrip_and_idempotent_recovery (test.TestWALFraming) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.052s
+
+OK
